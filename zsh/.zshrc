@@ -67,43 +67,6 @@ alias lt='eza --tree'
 ## rip
 alias rip='rip -i'
 
-## Bichard
-alias e2eCode='aws-vault exec bichard7-shared-e2e-test -- ./scripts/get_2fa_code_from_aws.sh'
-alias 2fa='./scripts/get_2fa_code_from_logs.sh | xclip -selection clipboard'
-alias bichMessage='aws-vault exec qsolution-production -- aws s3 ls s3://bichard-7-production-internal-incoming-messages/2022/11 --recursive | wc -l'
-alias nextBuild='npm run build && npm run start'
-alias qsol='aws-vault login qsolution-production'
-alias bichShared='aws-vault login bichard7-shared-login'
-alias e2eVpn='WORKSPACE=e2e-test aws-vault exec bichard7-shared-e2e-test -- make get-vpn-config' 
-alias prodVpn='WORKSPACE=production aws-vault exec qsolution-production -- make get-vpn-config'
-alias preVpn='WORKSPACE=preprod aws-vault exec qsolution-pre-prod -- make get-vpn-config'
-alias elevateVpn='aws-vault exec bichard7-shared -- aws codebuild start-build --project-name elevate-prod-access-to-vpn-users'
-
-export AWS_ROLE_SESSION_NAME=joe.folkard
-## Bichard testing
-alias tf="npm run test:file $@"
-alias tnf="npm run test:nextUI:file $@"
-
-### Bichard repos
-alias bnext='cd ~/bichard/bichard7-next'
-alias bui='cd ~/bichard/bichard7-next-ui'
-alias bcore='cd ~/bichard/bichard7-next-core'
-alias bdata='cd ~/bichard/bichard7-next-data'
-alias binfra='cd ~/bichard/bichard7-next-infrastructure'
-alias bshared='cd ~/bichard/bichard7-next-shared-infrastructure'
-alias buser='cd ~/bichard/bichard7-next-user-service'
-alias baudit='cd ~/bichard/bichard7-next-audit-logging'
-alias btest='cd ~/bichard/bichard7-next-tests'
-alias bdock='cd ~/bichard/bichard7-next-infrastructure-docker-images'
-alias bbean='cd ~/bichard/bichard7-next-beanconnect'
-alias brep='cd ~/bichard/bichard7-next-reporting'
-
-
-get_force_name() {
-  local code="$1"
-  jq -r --arg code "$code" '.[] | select(.code == $code) | .name' ~/bichard/bichard7-next-data/output-data/data/forces.json
-}
-
 ## bat
 alias cat='bat'
 
