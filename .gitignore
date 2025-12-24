@@ -1,1 +1,3 @@
 aliases-work.zsh
+sessions/
+*.session

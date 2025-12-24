@@ -21,6 +21,7 @@ return {
       markdown = { "markdownlint" },
       sh = { "shellcheck" }, -- Bash/shell script linter
       yaml = { "yamllint" },
+      terraform = { "tflint" },
       -- Add more as needed: filetype = { "linter_name" }
     }
 

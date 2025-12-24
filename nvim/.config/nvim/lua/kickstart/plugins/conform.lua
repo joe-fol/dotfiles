@@ -27,19 +27,21 @@ return {
     formatters_by_ft = {
       lua = { "stylua" },
       python = { "isort", "black" },
-      javascript = { { "prettierd", "prettier" } },
-      typescript = { { "prettierd", "prettier" } },
-      javascriptreact = { { "prettierd", "prettier" } },
-      typescriptreact = { { "prettierd", "prettier" } },
-      json = { { "prettierd", "prettier" } },
-      yaml = { { "prettierd", "prettier" } },
-      markdown = { { "prettierd", "prettier" } },
-      html = { { "prettierd", "prettier" } },
-      css = { { "prettierd", "prettier" } },
-      scss = { { "prettierd", "prettier" } },
+      javascript = { "prettierd" },
+      typescript = { "prettierd" },
+      javascriptreact = { "prettierd" },
+      typescriptreact = { "prettierd" },
+      json = { "prettierd" },
+      yaml = { "prettierd" },
+      markdown = { "prettierd" },
+      html = { "prettierd" },
+      css = { "prettierd" },
+      scss = { "prettierd" },
       go = { "gofmt", "goimports" },
       rust = { "rustfmt" },
       sh = { "shfmt" },
+      terraform = { "terraform_fmt" },
+      hcl = { "terraform_fmt" },
       -- Add more as needed
     },
     formatters = {
@@ -69,6 +71,19 @@ return {
       vim.g.disable_autoformat = false
     end, {
       desc = "Re-enable autoformat-on-save",
+    })
+
+    vim.api.nvim_create_user_command("FormatToggle", function()
+      if vim.g.disable_autoformat or vim.b.disable_autoformat then
+        vim.b.disable_autoformat = false
+        vim.g.disable_autoformat = false
+        print("Auto-format enabled")
+      else
+        vim.g.disable_autoformat = true
+        print("Auto-format disabled")
+      end
+    end, {
+      desc = "Toggle autoformat-on-save",
     })
   end,
 }

@@ -60,10 +60,11 @@ return {
       -- Document existing key chains
       spec = {
         { "<leader>f", group = "[f]ind" },
-        { "<leader>t", group = "[T]oggle" },
-        { "<leader>h", group = "Git [H]unk", mode = { "n", "v" } },
-        { "<leader>b", group = "[B]uffers" },
-        { "<leader>q", group = "[Q]uit" },
+        { "<leader>t", group = "[t]oggle" },
+        { "<leader>b", group = "[b]uffers" },
+        { "<leader>q", group = "[q]uit" },
+        { "<leader>u", group = "[u]i" },
+        { "<leader>c", group = "[c]ode" },
       },
     },
   },
