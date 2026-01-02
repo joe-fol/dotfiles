@@ -30,8 +30,7 @@ return {
       auto_install = true,
       highlight = {
         enable = true,
-        disable = { "python" }, -- Temporary: Python parser has except* query issue (Python 3.11+)
-        additional_vim_regex_highlighting = { "ruby", "python" }, -- Use regex for Python until parser fixed
+        -- Python parser now compatible (installed v0.21.0 specifically for Neovim 0.11.5)
       },
       indent = { enable = true, disable = { "ruby" } },
       -- Enable incremental selection
