@@ -1,6 +1,5 @@
 # Config editing
-alias zshconfig="nvim ~/.zshrc"
-alias ohmyzsh="nvim ~/.oh-my-zsh"
+alias zshconfig="nvim ~/dotfiles/zsh/.zshrc"
 alias aeroconf="nvim ~/.config/aerospace/aerospace.toml"
 alias wezconf="nvim ~/.wezterm.lua"
 
@@ -32,6 +31,7 @@ alias drmf="docker rm -f $(docker ps -a -q)"
 alias dpsa="docker ps -a"
 alias dlog="docker logs"
 alias dkill="docker kill"
+alias dimg="docker images"
 
 # AWS Vault
 alias avl="aws-vault login"

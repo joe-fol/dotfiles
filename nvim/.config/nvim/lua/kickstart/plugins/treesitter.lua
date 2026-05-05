@@ -30,7 +30,6 @@ return {
       auto_install = true,
       highlight = {
         enable = true,
-        -- Python parser now compatible (installed v0.21.0 specifically for Neovim 0.11.5)
       },
       indent = { enable = true, disable = { "ruby" } },
       -- Enable incremental selection
@@ -45,7 +44,7 @@ return {
       },
     },
     config = function(_, opts)
-      require("nvim-treesitter.configs").setup(opts)
+      require("nvim-treesitter").setup(opts)
 
       -- Enable treesitter-based folding
       vim.opt.foldmethod = "expr"
