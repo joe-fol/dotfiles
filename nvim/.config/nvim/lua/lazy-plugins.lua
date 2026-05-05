@@ -23,6 +23,9 @@ require('lazy').setup({
   -- modular approach: using `require 'path.name'` will
   -- include a plugin definition from file lua/path/name.lua
 
+  -- Colorscheme loaded early for instant highlighting
+  require 'custom.plugins.gruvbox',
+
   require 'kickstart.plugins.gitsigns',
 
   require 'kickstart.plugins.which-key',

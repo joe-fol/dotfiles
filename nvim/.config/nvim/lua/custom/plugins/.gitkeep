@@ -1,0 +1,2 @@
+# This directory contains custom plugin configurations
+# gruvbox.lua is loaded early via lazy-plugins.lua for fast highlighting

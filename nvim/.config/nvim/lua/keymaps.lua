@@ -28,25 +28,27 @@ vim.keymap.set("n", "L", ":BufferLineCycleNext<CR>", { silent = true, desc = "Ne
 vim.keymap.set("n", "H", ":BufferLineCyclePrev<CR>", { silent = true, desc = "Previous buffer" })
 
 -- Buffer management
-vim.keymap.set("n", "<leader>bd", ":bdelete<CR>", { silent = true, desc = "[B]uffer [D]elete" })
-vim.keymap.set("n", "<leader>bl", ":BufferLineCloseLeft<CR>", { silent = true, desc = "[B]uffer delete [L]eft" })
-vim.keymap.set("n", "<leader>br", ":BufferLineCloseRight<CR>", { silent = true, desc = "[B]uffer delete [R]ight" })
-vim.keymap.set("n", "<leader>bc", ":BufferLinePickClose<CR>", { silent = true, desc = "[B]uffer pick [C]lose" })
-vim.keymap.set("n", "<leader>bp", ":BufferLinePick<CR>", { silent = true, desc = "[B]uffer [P]ick" })
+vim.keymap.set("n", "<leader>bd", ":bdelete<CR>", { silent = true, desc = "[b]uffer [d]elete" })
+vim.keymap.set("n", "<leader>bl", ":BufferLineCloseLeft<CR>", { silent = true, desc = "[b]uffer delete [l]eft" })
+vim.keymap.set("n", "<leader>br", ":BufferLineCloseRight<CR>", { silent = true, desc = "[b]uffer delete [r]ight" })
+vim.keymap.set("n", "<leader>bc", ":BufferLinePickClose<CR>", { silent = true, desc = "[b]uffer pick [c]lose" })
+vim.keymap.set("n", "<leader>bp", ":BufferLinePick<CR>", { silent = true, desc = "[b]uffer [p]ick" })
 
 -- Move buffers
-vim.keymap.set("n", "<leader>b>", ":BufferLineMoveNext<CR>", { silent = true, desc = "[B]uffer move next" })
-vim.keymap.set("n", "<leader>b<", ":BufferLineMovePrev<CR>", { silent = true, desc = "[B]uffer move prev" })
+vim.keymap.set("n", "<leader>b>", ":BufferLineMoveNext<CR>", { silent = true, desc = "[b]uffer move next" })
+vim.keymap.set("n", "<leader>b<", ":BufferLineMovePrev<CR>", { silent = true, desc = "[b]uffer move prev" })
 
 -- Pin/unpin buffer
-vim.keymap.set("n", "<leader>bP", ":BufferLineTogglePin<CR>", { silent = true, desc = "[B]uffer toggle [P]in" })
+vim.keymap.set("n", "<leader>bP", ":BufferLineTogglePin<CR>", { silent = true, desc = "[b]uffer toggle [P]in" })
 
+-- New buffer
+vim.keymap.set("n", "<leader>bn", ":enew<CR>", { silent = true, desc = "[b]uffer [n]ew" })
 -- Save buffer
 vim.keymap.set("n", "<C-s>", ":w<CR>")
 -- Quit keymaps
-vim.keymap.set("n", "<leader>qq", ":qa<CR>", { silent = true, desc = "[Q]uit all" })
-vim.keymap.set("n", "<leader>qw", ":wqa<CR>", { silent = true, desc = "[Q]uit all and [W]rite" })
-vim.keymap.set("n", "<leader>qQ", ":qa!<CR>", { silent = true, desc = "[Q]uit all without saving" })
+vim.keymap.set("n", "<leader>qq", ":qa<CR>", { silent = true, desc = "Quit all" })
+vim.keymap.set("n", "<leader>qw", ":wqa<CR>", { silent = true, desc = "Quit all and Write" })
+vim.keymap.set("n", "<leader>qQ", ":qa!<CR>", { silent = true, desc = "Quit all without saving" })
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
 
@@ -77,7 +79,7 @@ vim.keymap.set("n", "<leader>cr", function()
     vim.notify("No LSP server attached to buffer", vim.log.levels.WARN)
     return
   end
-  
+
   -- Check if any client supports rename
   local supports_rename = false
   for _, client in ipairs(clients) do
@@ -86,12 +88,12 @@ vim.keymap.set("n", "<leader>cr", function()
       break
     end
   end
-  
+
   if not supports_rename then
     vim.notify("LSP server doesn't support rename", vim.log.levels.WARN)
     return
   end
-  
+
   -- Perform rename
   vim.lsp.buf.rename()
 end, { desc = "[c]ode [r]ename" })
@@ -198,7 +200,7 @@ vim.keymap.set("n", "<leader>db", function()
 end, { desc = "[d]ebug [b]reakpoint toggle" })
 vim.keymap.set("n", "<leader>dB", function()
   require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
-end, { desc = "[d]ebug [B]reakpoint conditional" })
+end, { desc = "[d]ebug [b]reakpoint conditional" })
 vim.keymap.set("n", "<leader>dc", function()
   require("dap").continue()
 end, { desc = "[d]ebug [c]ontinue" })
@@ -233,13 +235,13 @@ vim.keymap.set("n", "za", "za", { desc = "Toggle fold" })
 -- Diagnostic command to check LSP rename capability
 vim.api.nvim_create_user_command("CheckRename", function()
   local clients = vim.lsp.get_clients({ bufnr = 0 })
-  
+
   if #clients == 0 then
     print("❌ No LSP servers attached to this buffer")
     print("   Run :LspInfo to see why")
     return
   end
-  
+
   print("📋 LSP Servers attached to buffer:")
   for _, client in ipairs(clients) do
     print("  • " .. client.name)
@@ -249,7 +251,7 @@ vim.api.nvim_create_user_command("CheckRename", function()
       print("    ❌ Does NOT support rename")
     end
   end
-  
+
   print("\n💡 To rename: Place cursor on a variable and press <leader>cr or <leader>rn")
 end, {
   desc = "Check LSP rename capability for current buffer",

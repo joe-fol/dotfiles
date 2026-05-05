@@ -80,16 +80,22 @@ return {
           map("ga", vim.lsp.buf.code_action, "[g]oto Code [a]ction", { "n", "x" })
 
           -- Find references for the word under your cursor.
-          map("gr", function() Snacks.picker.lsp_references() end, "[g]oto [r]eferences")
+          map("gr", function()
+            Snacks.picker.lsp_references()
+          end, "[g]oto [r]eferences")
 
           -- Jump to the implementation of the word under your cursor.
           --  Useful when your language has ways of declaring types without an actual implementation.
-          map("gi", function() Snacks.picker.lsp_implementations() end, "[g]oto [i]mplementation")
+          map("gi", function()
+            Snacks.picker.lsp_implementations()
+          end, "[g]oto [i]mplementation")
 
           -- Jump to the definition of the word under your cursor.
           --  This is where a variable was first declared, or where a function is defined, etc.
           --  To jump back, press <C-t>.
-          map("gd", function() Snacks.picker.lsp_definitions() end, "[g]oto [d]efinition")
+          map("gd", function()
+            Snacks.picker.lsp_definitions()
+          end, "[g]oto [d]efinition")
 
           -- WARN: This is not Goto Definition, this is Goto Declaration.
           --  For example, in C this would take you to the header.
@@ -97,16 +103,22 @@ return {
 
           -- Fuzzy find all the symbols in your current document.
           --  Symbols are things like variables, functions, types, etc.
-          map("gO", function() Snacks.picker.lsp_symbols() end, "Open Document Symbols")
+          map("gO", function()
+            Snacks.picker.lsp_symbols()
+          end, "Open Document Symbols")
 
           -- Fuzzy find all the symbols in your current workspace.
           --  Similar to document symbols, except searches over your entire project.
-          map("gW", function() Snacks.picker.lsp_workspace_symbols() end, "Open Workspace Symbols")
+          map("gW", function()
+            Snacks.picker.lsp_workspace_symbols()
+          end, "Open Workspace Symbols")
 
           -- Jump to the type of the word under your cursor.
           --  Useful when you're not sure what type a variable is and you want to see
           --  the definition of its *type*, not where it was *defined*.
-          map("gt", function() Snacks.picker.lsp_type_definitions() end, "[g]oto [t]ype Definition")
+          map("gt", function()
+            Snacks.picker.lsp_type_definitions()
+          end, "[g]oto [t]ype Definition")
 
           -- This function resolves a difference between neovim nightly (version 0.11) and stable (version 0.10)
           ---@param client vim.lsp.Client
@@ -226,7 +238,7 @@ return {
         --    https://github.com/pmizio/typescript-tools.nvim
         --
         -- We use typescript-tools.nvim instead of ts_ls for better TypeScript support
-
+        tflint = {},
         lua_ls = {
           -- cmd = { ... },
           -- filetypes = { ... },
