@@ -1,0 +1,10 @@
+[tools]
+node = 'lts'
+python = '3.12'
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+
+legacy_version_file = true
+
+auto_install = true
